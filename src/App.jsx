@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 
-import Navbar from './components/Navbar'
+import Navbar from './components/navbar'
 import CategorySearch from './components/CategorySearch'
 import PropertyCard from './components/PropertyCard'
 import properties from './data/properties'
