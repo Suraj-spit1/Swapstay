@@ -1,9 +1,20 @@
 
 import { MapPin, IndianRupee, Users } from 'lucide-react'
 
-function PropertyCard({ property }) {
+function PropertyCard({ property, onClick }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg transition duration-300">
+    <div
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onClick?.()
+        }
+      }}
+      className="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition duration-300 cursor-pointer"
+    >
 
       {/* Property Image */}
       <div className="relative h-56 overflow-hidden">

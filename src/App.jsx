@@ -11,6 +11,7 @@ import AboutUs from './pages/AboutUs'
 import Contact from './pages/ContactUs'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
+import LoginModal from './components/LoginModal'
 
 import properties from './data/properties'
 
@@ -19,6 +20,7 @@ function Home() {
   const [activeCategory, setActiveCategory] = useState('All Listings')
   const [location, setLocation] = useState('')
   const [sharing, setSharing] = useState('All')
+  const [showLogin, setShowLogin] = useState(false)
 
   // Filter properties
   const filteredProperties = properties.filter((property) => {
@@ -76,9 +78,10 @@ function Home() {
 >
             {filteredProperties.map((property) => (
               <PropertyCard
-                key={property.id}
-                property={property}
-              />
+  key={property.id}
+  property={property}
+  onClick={() => setShowLogin(true)}
+/>
             ))}
           </div>
         ) : (
@@ -104,6 +107,10 @@ function Home() {
           </div>
         )}
       </section>
+      <LoginModal
+  isOpen={showLogin}
+  onClose={() => setShowLogin(false)}
+/>
     </>
   )
 }
