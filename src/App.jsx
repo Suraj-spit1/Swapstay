@@ -1,13 +1,19 @@
 
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 
 import Navbar from './components/navbar'
 import CategorySearch from './components/CategorySearch'
 import PropertyCard from './components/PropertyCard'
-import Contact from "./pages/ContactUs";
-import properties from './data/properties'
-import AboutUs from './pages/AboutUs'
+import Footer from './components/Footer'
 
+import AboutUs from './pages/AboutUs'
+import Contact from './pages/ContactUs'
+import Terms from './pages/Terms'
+import Privacy from './pages/Privacy'
+
+import properties from './data/properties'
+
+// Homepage
 function Home() {
   return (
     <>
@@ -30,7 +36,10 @@ function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
           {properties.map((property) => (
-            <PropertyCard key={property.id} property={property} />
+            <PropertyCard
+              key={property.id}
+              property={property}
+            />
           ))}
         </div>
       </section>
@@ -38,16 +47,32 @@ function Home() {
   )
 }
 
+// Animated page routes
+function AnimatedRoutes() {
+  const location = useLocation()
+
+  return (
+    <div key={location.pathname} className="page-transition">
+      <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutUs />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
+      </Routes>
+    </div>
+  )
+}
+
+// Main App
 function App() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
 
-      <Routes>
-  <Route path="/" element={<Home />} />
-  <Route path="/about" element={<AboutUs />} />
-  <Route path="/contact" element={<Contact />} />
-</Routes>
+      <AnimatedRoutes />
+
+      <Footer />
     </div>
   )
 }
