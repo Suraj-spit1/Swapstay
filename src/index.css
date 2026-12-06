@@ -53,3 +53,27 @@ body {
 img {
   max-width: 100%;
 }
+
+
+/* Property listing animation */
+.property-grid {
+  animation: propertyFadeIn 0.35s ease-out;
+}
+
+@keyframes propertyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .property-grid {
+    animation: none;
+  }
+}

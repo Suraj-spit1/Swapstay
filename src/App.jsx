@@ -1,4 +1,5 @@
 
+import { useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 
 import Navbar from './components/navbar'
@@ -15,6 +16,31 @@ import properties from './data/properties'
 
 // Homepage
 function Home() {
+  const [activeCategory, setActiveCategory] = useState('All Listings')
+  const [location, setLocation] = useState('')
+  const [sharing, setSharing] = useState('All')
+
+  // Filter properties
+  const filteredProperties = properties.filter((property) => {
+    const matchesCategory =
+      activeCategory === 'All Listings' ||
+      property.type === (
+        activeCategory === 'PGs'
+          ? 'PG'
+          : activeCategory === 'Flats'
+          ? 'Flat'
+          : 'Bungalow'
+      )
+
+    const matchesLocation =
+      property.location.toLowerCase().includes(location.toLowerCase())
+
+    const matchesSharing =
+      sharing === 'All' || property.sharing === sharing
+
+    return matchesCategory && matchesLocation && matchesSharing
+  })
+
   return (
     <>
       <main className="max-w-7xl mx-auto px-6 md:px-10 pt-12">
@@ -27,27 +53,62 @@ function Home() {
         </p>
       </main>
 
-      <CategorySearch />
+      {/* Functional Search and Filters */}
+      <CategorySearch
+        activeCategory={activeCategory}
+        setActiveCategory={setActiveCategory}
+        location={location}
+        setLocation={setLocation}
+        sharing={sharing}
+        setSharing={setSharing}
+      />
 
+      {/* Property Listings */}
       <section className="max-w-7xl mx-auto px-6 md:px-10 mt-10 pb-16">
         <h2 className="text-2xl font-semibold text-gray-900 mb-6">
-          Available Properties
+          Available Properties ({filteredProperties.length})
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {properties.map((property) => (
-            <PropertyCard
-              key={property.id}
-              property={property}
-            />
-          ))}
-        </div>
+        {filteredProperties.length > 0 ? (
+          <div
+  key={`${activeCategory}-${location}-${sharing}`}
+  className="property-grid grid grid-cols-1 md:grid-cols-2 gap-7"
+>
+            {filteredProperties.map((property) => (
+              <PropertyCard
+                key={property.id}
+                property={property}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-16 bg-gray-50 rounded-2xl">
+            <h3 className="text-xl font-semibold text-gray-800">
+              No properties found
+            </h3>
+
+            <p className="text-gray-500 mt-2">
+              Try changing your search or filters.
+            </p>
+
+            <button
+              onClick={() => {
+                setActiveCategory('All Listings')
+                setLocation('')
+                setSharing('All')
+              }}
+              className="mt-5 bg-green-700 text-white px-6 py-3 rounded-full hover:bg-green-800"
+            >
+              Clear Filters
+            </button>
+          </div>
+        )}
       </section>
     </>
   )
 }
 
-// Animated page routes
+// Animated Routes
 function AnimatedRoutes() {
   const location = useLocation()
 
@@ -69,9 +130,7 @@ function App() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-
       <AnimatedRoutes />
-
       <Footer />
     </div>
   )
